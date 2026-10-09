@@ -8,8 +8,11 @@ export const metadata: Metadata = {
 
 /**
  * Root layout — jen minimální kostra. Pravidelný web (index.html, ocenit.html…)
- * je servován ze `public/` a tento layout ho nikdy nevidí. Vidí ho jen
- * dynamické routy pod `/moje/*` a `/api/*` které mají vlastní layouty.
+ * je servován ze `public/` a tento layout ho nikdy nevidí.
+ *
+ * Přehled „Moje nemovitost" s měsíčním přeceněním byl 9. 10. 2026 vypnut —
+ * hlídání ceny běží jen v CRM PTF reality (jediné místo, kde se přecenění
+ * platí a e-maily posílají). /moje přesměrovává na ocenění.
  */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

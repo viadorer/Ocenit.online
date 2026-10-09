@@ -13,12 +13,16 @@
       "source": "/blog/posts/:slug",
       "destination": "/blog/:slug",
       "permanent": true
-    }
-  ],
-  "crons": [
+    },
     {
-      "path": "/api/cron/monthly-digest",
-      "schedule": "0 8 1 * *"
+      "source": "/moje",
+      "destination": "/ocenit",
+      "permanent": false
+    },
+    {
+      "source": "/moje/:path*",
+      "destination": "/ocenit",
+      "permanent": false
     }
   ]
 }
