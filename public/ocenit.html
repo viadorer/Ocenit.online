@@ -206,9 +206,27 @@
     <!-- Widget script -->
     <script src="https://realvisor-com-widget.vercel.app/widget.iife.js"></script>
     <script>
+      // Konverze (audit widgetu 29. 11. 2026, E1): jen id ocenění a zdroj, žádné osobní údaje.
+      function ocenitUdalost(udalost, data) {
+        var id = data && typeof data.valuationId === 'string' ? data.valuationId : undefined;
+        try { (window.dataLayer = window.dataLayer || []).push({ event: udalost, zdroj: 'ocenit-online', valuation_id: id }); } catch (e) {}
+        if (udalost === 'oceneni_odeslano') {
+          try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'oceneni', source: 'ocenit-online' }); } catch (e) {}
+          try { if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'oceneni_widget', content_category: 'ocenit-online' }); } catch (e) {}
+        }
+      }
       RealvisorWidget.createValuoForm(document.getElementById('realvisor-form'), {
         apiUrl: 'https://api-production-88cf.up.railway.app/api/v1',
         formCode: 'valuo-main',
+        // Projekt Ocenit.online v Realvisoru (audit D1): bez něj API vzalo nejstarší formulář valuo-main
+        // napříč projekty a tenanty. Stejné ID používá ptf.cz (OdhadWidget.tsx).
+        projectId: 'f816878e-b2f7-4142-bba7-f58542aa7268',
+        // Informace u odeslání (audit C4): zásady, správce a telefonický kontakt včetně call centra.
+        privacyUrl: '/oou',
+        spravce: 'PTF reality, s.r.o.',
+        kontaktCallCentrum: true,
+        onSuccess: function (data) { ocenitUdalost('oceneni_odeslano', data); },
+        onOvereno: function (data) { ocenitUdalost('oceneni_overeno', data); },
         primaryColor: '#002FFF',
         borderRadius: '12px',
         maxWidth: '800px',
